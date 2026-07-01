@@ -5,5 +5,5 @@ from . import views
 
 urlpatterns = [
     path('', views.home_page),
-    path('', views.record_page),
+    path('records', views.record_page),
 ]

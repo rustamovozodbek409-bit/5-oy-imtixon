@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yozuvlar</title>
+    <style>
+        body {
+            background-color: hsla(117, 91%, 46%, 0.57);
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+    </style>
+</head>
+<body>
+
+
+    <h1>Yozuvlar sarlavhasi</h1>
+
+    {% for record in records %}
+        {% if record.title %}
+            <strong>{{ record.title }}</strong> <br>
+        {% else %}
+            <strong>Sarlavhasiz yozuv</strong> <br>
+        {% endif %}
+
+        {{ record.text }} <br>
+
+        {% if record.author %}
+            Muallif: {{ record.author.name }} <br>
+        {% else %}
+            Muallif: Noma'lum <br>
+        {% endif %}
+
+        Yaratilgan vaqti: {{ record.created_time }} <br>
+
+        {% if record.mood_time %}
+            Kayfiyat vaqti: {{ record.mood_time }} <br>
+        {% endif %}
+
+        <br>
+
+    {% empty %}
+        Yozuvlar haqida hali malumotlar kiritilmagan
+
+    {% endfor %}
+
+<br>
+     <a href="/">Mualliflar</a>
+</body>
+</html>

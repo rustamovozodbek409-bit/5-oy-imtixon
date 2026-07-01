@@ -1,0 +1,38 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mualliflar</title>
+    <style>
+        body {
+            background-color: hsla(73, 91%, 46%, 0.57);
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    
+
+    <h1>Muallif sarlavhasi</h1>
+
+    {% for author in authors %}
+        {% if author.name %}
+            {{ author.name }} <br>
+            {{ author.bio }} <br>
+            {{ author.birth_date }} <br>
+            <br>
+        {% else %}
+            Ism kiritilmagan muallif <br><br>
+        {% endif %}
+    {% empty %}
+        Mualliflar haqida hali malumotlar kiritilmagan
+    {% endfor %}
+
+
+    <a href="/records">Barcha Yozuvlar</a>
+</body>
+</html>
